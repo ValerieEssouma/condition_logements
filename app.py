@@ -21,6 +21,27 @@ from src.predict import PROBA_COLS, load_artifacts, predict, validate, warnings_
 st.set_page_config(page_title="Condition des logements", page_icon="🏠", layout="wide")
 
 RESULTS = RACINE / "results"
+
+# Survol de la souris : tout texte coupé par « … » affiche son contenu complet (attribut title du navigateur).
+import streamlit.components.v1 as components
+
+components.html(r"""<script>
+const doc = window.parent.document;
+const SEL = ['[data-testid="stMetricLabel"]', '[data-testid="stMetricValue"]', '[data-testid="stMetricDelta"]',
+             'button[role="tab"]', '[data-testid="stSidebar"] a', '[data-testid="stExpander"] summary',
+             'label', '[data-testid="stCaptionContainer"]', '.stButton button', '.stDownloadButton button'];
+function fill() {
+  doc.querySelectorAll(SEL.join(',')).forEach(function (el) {
+    const t = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (t && el.getAttribute('title') !== t) el.setAttribute('title', t);
+  });
+}
+fill();
+if (!window.parent.__titresActifs) {
+  window.parent.__titresActifs = true;
+  new MutationObserver(fill).observe(doc.body, {childList: true, subtree: true, characterData: true});
+}
+</script>""", height=0)
 LIBELLES = {1: "Vétuste", 2: "Très usé", 3: "Moyen", 4: "Bon", 5: "Très bon"}
 # Une couleur par classe, du rouge (mauvais état) au bleu-vert (très bon état)
 COLORS = ["#d64550", "#f08a4b", "#f2c14e", "#4fb286", "#1f7a8c"]
@@ -35,7 +56,8 @@ _ACCEPTS_BORDER = "border" in inspect.signature(st.metric).parameters
 def _metric_lisible(self, label, value, *args, help=None, border=None, **kwargs):
     """Carte de chiffre : un « ? » ouvre le texte complet (clic ou survol)."""
     if help is None:
-        help = f"{label} : {value}"
+        delta = kwargs.get("delta")
+        help = f"{label} : {value}" + (f" ({delta})" if delta not in (None, "") else "")
     if _ACCEPTS_BORDER:
         return _metric(self, label, value, *args, help=help, border=border, **kwargs)
     return _metric(self, label, value, *args, help=help, **kwargs)           # anciennes versions de Streamlit
