@@ -19,16 +19,29 @@ from src.features import RACINE, RAW_FEATURES
 from src.predict import PROBA_COLS, load_artifacts, predict, validate, warnings_for
 
 st.set_page_config(page_title="Condition des logements", page_icon="🏠", layout="wide")
+
 RESULTS = RACINE / "results"
 LIBELLES = {1: "Vétuste", 2: "Très usé", 3: "Moyen", 4: "Bon", 5: "Très bon"}
 # Une couleur par classe, du rouge (mauvais état) au bleu-vert (très bon état)
 COLORS = ["#d64550", "#f08a4b", "#f2c14e", "#4fb286", "#1f7a8c"]
 TEAL, RED = "#1f7a8c", "#d64550"
 
-if "border" not in inspect.signature(st.metric).parameters:      # anciennes versions de Streamlit
-    from streamlit.delta_generator import DeltaGenerator
-    _metric = DeltaGenerator.metric
-    DeltaGenerator.metric = lambda self, *a, border=None, **k: _metric(self, *a, **k)
+from streamlit.delta_generator import DeltaGenerator
+
+_metric = DeltaGenerator.metric
+_ACCEPTS_BORDER = "border" in inspect.signature(st.metric).parameters
+
+
+def _metric_lisible(self, label, value, *args, help=None, border=None, **kwargs):
+    """Carte de chiffre : un « ? » ouvre le texte complet (clic ou survol)."""
+    if help is None:
+        help = f"{label} : {value}"
+    if _ACCEPTS_BORDER:
+        return _metric(self, label, value, *args, help=help, border=border, **kwargs)
+    return _metric(self, label, value, *args, help=help, **kwargs)           # anciennes versions de Streamlit
+
+
+DeltaGenerator.metric = _metric_lisible
 
 
 def is_mobile() -> bool:
