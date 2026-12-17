@@ -1,0 +1,49 @@
+{
+  "train": {
+    "f1_macro": 0.4654151873476686,
+    "accuracy": 0.7063916980633221,
+    "balanced_accuracy": 0.6258327899539906,
+    "precision_macro": 0.4263384364173633,
+    "recall_macro": 0.6258327899539906,
+    "f1_weighted": 0.7176440319782248,
+    "mae_ordinal": 0.3427853790733029,
+    "kappa_quadratique": 0.516508938472354,
+    "roc_auc_ovr": 0.9020339836056923
+  },
+  "val": {
+    "f1_macro": 0.3424810188446255,
+    "accuracy": 0.6772503082614056,
+    "balanced_accuracy": 0.34797447242148954,
+    "precision_macro": 0.33962690954496105,
+    "recall_macro": 0.34797447242148954,
+    "f1_weighted": 0.6884358297460048,
+    "mae_ordinal": 0.37792848335388407,
+    "kappa_quadratique": 0.4564281241915744,
+    "roc_auc_ovr": 0.8324803260925595
+  },
+  "test": {
+    "f1_macro": 0.36515416288218,
+    "accuracy": 0.6805555555555556,
+    "balanced_accuracy": 0.3873562574852282,
+    "precision_macro": 0.35749384258192635,
+    "recall_macro": 0.3873562574852282,
+    "f1_weighted": 0.6942533600684568,
+    "mae_ordinal": 0.37253086419753084,
+    "kappa_quadratique": 0.4714704799888684,
+    "roc_auc_ovr": 0.8583496777617124
+  },
+  "intervalle_95_f1_macro_test": [
+    0.34322597166494945,
+    0.3855510570381733
+  ],
+  "reference_toujours_3_test": {
+    "f1_macro": 0.15753040224508888,
+    "accuracy": 0.6496913580246914,
+    "balanced_accuracy": 0.2,
+    "precision_macro": 0.12993827160493826,
+    "recall_macro": 0.2,
+    "f1_weighted": 0.5117307048239385,
+    "mae_ordinal": 0.4302469135802469,
+    "kappa_quadratique": 0.0
+  }
+}

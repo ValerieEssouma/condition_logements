@@ -1,0 +1,8 @@
+[theme.light]
+primaryColor = "#1f6f78"
+
+[theme.dark]
+primaryColor = "#4fb7c4"
+
+[browser]
+gatherUsageStats = false

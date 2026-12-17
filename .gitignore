@@ -1,0 +1,8 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+logs/
+results/historique_predictions.csv
+.pytest_cache/
